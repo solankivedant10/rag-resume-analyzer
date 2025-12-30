@@ -1,0 +1,15 @@
+[project]
+name = "gemini-rag"
+version = "0.1.0"
+description = "PDF chatbot with Streamlit and Google Gemini"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "streamlit",
+    "llama-index",
+    "llama-index-llms-gemini",
+    "llama-index-embeddings-gemini",
+    "python-dotenv",
+    "PyPDF2",
+    "pydantic",
+]
