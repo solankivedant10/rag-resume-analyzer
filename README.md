@@ -1,32 +1,31 @@
-# Qwen3 RAG Chat Application
+# Gemini RAG Chat Application
 
-![demo](./assets/demo.gif)
-
-A powerful RAG (Retrieval-Augmented Generation) chat application built with Streamlit, LlamaIndex, and Nebius AI's Qwen3 model. This application allows users to upload PDF documents and interact with them through an AI-powered chat interface.
+A cost-effective and powerful RAG (Retrieval-Augmented Generation) chat application built with Streamlit, LlamaIndex, and Google's Gemini models. This application allows users to upload PDF documents and interact with them using Local Embeddings (for unlimited document processing) and Gemini 2.5/3.0 (for high-quality generation).
 
 ## Features
 
-- 📄 PDF Document Upload and Preview
-- 💬 Interactive Chat Interface
-- 🤖 Powered by Qwen3-235B-A22B Model
-- 🔍 Advanced RAG Implementation using LlamaIndex
-- 🎯 High-quality Embeddings with BAAI/bge-en-icl
-- 🔄 Real-time Document Processing
-- 💭 Transparent AI Reasoning Display
+- 📄 PDF Document Upload & Preview: Drag-and-drop interface with built-in PDF viewer.
+- 💬 Interactive Chat Interface: Clean UI for chatting with your documents.
+- ⚡ Powered by Google Gemini: Support for Gemini 2.5 Flash, Gemini 2.5 Pro, and Gemini 3.0 Flash.
+- 🏠 Local Embeddings: Uses `BAAI/bge-small-en-v1.5` running locally on your machine.
+  - Benefit: Zero API costs for processing documents.
+  - Benefit: No "Rate Limit Exceeded" errors when uploading large PDFs.
+- 🔍 Advanced RAG: Built on LlamaIndex for robust document indexing and retrieval.
+- 💭 Reasoning Display: Support for viewing the model's thinking process (if applicable).
 
 ## Prerequisites
 
-- Python 3.10
-- [Nebius Token Factory](https://tokenfactory.nebius.com/) Account
-- Nebius AI [API Keys](https://tokenfactory.nebius.com/)
+- Python 3.10+
+- [Google AI Studio](https://aistudio.google.com/) API Key
 
 ## Installation
 
 1. Clone the repository
 
 ```bash
-git clone https://github.com/Arindam200/awesome-ai-apps.git
-cd rag_apps/qwen3_rag
+git clone https://github.com/solankivedant10/rag-resume-analyzer
+cd rag_apps/gemini_rag
+
 ```
 
 2. Install the required packages:
@@ -35,15 +34,14 @@ cd rag_apps/qwen3_rag
 # Using pip
 pip install -r requirements.txt
 
-# Or using uv (recommended)
-uv sync
 ```
 
 3. Set up your environment variables:
-   Create a `.env` file in the project root and add your Nebius API key:
+Create a `.env` file in the project root and add your Google API key:
 
-```
-NEBIUS_API_KEY=your_api_key_here
+```env
+GOOGLE_API_KEY=your_api_key_here
+
 ```
 
 ## Usage
@@ -51,44 +49,44 @@ NEBIUS_API_KEY=your_api_key_here
 1. Run the Streamlit application:
 
 ```bash
-streamlit run main.py
+python -m streamlit run main.py
+
 ```
 
 2. Open your web browser and navigate to the provided local URL (typically http://localhost:8501)
-
-3. Upload a PDF document using the sidebar
-
+3. Upload a PDF document using the sidebar.
+(Note: The first time you run this, it will download the embedding model ~130MB automatically)
 4. Start chatting with your document!
 
 ## Features in Detail
 
 ### Document Processing
 
-- Supports PDF file uploads
-- Real-time document preview in the sidebar
-- Automatic document indexing using LlamaIndex
-
-### Chat Interface
-
-- Clean and intuitive chat UI
-- Support for multiple message types
-- Clear chat history functionality
-- Expandable AI reasoning display
+ Local Indexing: Documents are processed using HuggingFace embeddings on your local CPU/GPU.
+ Unlimited Uploads: Since embeddings are local, you are not restricted by API rate limits during the upload phase.
+ Real-time Preview: Immediate visual confirmation of your uploaded file.
 
 ### Model Options
 
-- Primary: Qwen3-235B-A22B
-- Alternative: DeepSeek-V3
-- Embedding Model: BAAI/bge-en-icl
+ Generative Models (Cloud):
+ `Gemini 2.5 Flash` (Default: Fast & Efficient)
+ `Gemini 2.5 Pro` (Complex Reasoning)
+ `Gemini 3.0 Flash` (Next-Gen Speed)
+
+
+ Embedding Model (Local):
+ `BAAI/bge-small-en-v1.5` (State-of-the-art open source embedding)
+
+
 
 ## Architecture
 
-The application uses a combination of:
+The application uses a hybrid architecture for maximum efficiency:
 
-- Streamlit for the web interface
-- LlamaIndex for document processing and RAG implementation
-- Nebius AI's models for embeddings and generation
-- PyPDF2 for PDF handling
+ Frontend: Streamlit
+ Orchestration: LlamaIndex
+ Embeddings: HuggingFace `sentence-transformers` (Local execution)
+ LLM: Google Gemini API (Cloud execution)
 
 ## Contributing
 
